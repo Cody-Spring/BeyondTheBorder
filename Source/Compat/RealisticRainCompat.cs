@@ -113,7 +113,7 @@ namespace BeyondTheBorder
         private static readonly int DataTexId = Shader.PropertyToID("_DataTex");
         private static readonly int MapSizeId = Shader.PropertyToID("_MapSize");
 
-        private static readonly Dictionary<Map, RealisticRainCompat> ActiveByMap = new Dictionary<Map, RealisticRainCompat>();
+        private static readonly Dictionary<Map, RealisticRainCompat> WeatherExtensions = new Dictionary<Map, RealisticRainCompat>();
 
         private readonly RealisticRainBinding b;
         private readonly Map map;
@@ -167,7 +167,8 @@ namespace BeyondTheBorder
         private float lastSnowSyncTime = -999f;
 
         private Mesh weatherRing;
-        private int wrMinX, wrMinZ, wrMaxX, wrMaxZ, wrBandMinZ, wrBandMaxZ;
+        private readonly Vector3 planeMin, planeMax;
+        private int wrMinX, wrMinZ, wrMaxX, wrMaxZ;
         private readonly List<Vector3> wVerts = new List<Vector3>(16);
         private readonly List<int> wTris = new List<int>(24);
 
@@ -194,6 +195,10 @@ namespace BeyondTheBorder
         {
             this.b = b;
             this.map = map;
+            var bounds = MeshPool.wholeMapPlane.bounds;
+            var centre = map.Center.ToVector3Shifted();
+            planeMin = centre + bounds.min;
+            planeMax = centre + bounds.max;
             this.fr = fr;
             this.snap = snap;
             this.cov = cov;
@@ -207,7 +212,9 @@ namespace BeyondTheBorder
             shoreSdPacked = new byte[n];
             PrecomputeExteriorFields();
 
-            ActiveByMap[map] = this;
+            if (planeMin.x > -snap.widthX || planeMax.x < map.Size.x + snap.widthX ||
+                planeMin.z > -snap.widthZ || planeMax.z < map.Size.z + snap.widthZ)
+                WeatherExtensions[map] = this;
         }
 
         private void PrecomputeExteriorFields()
@@ -793,25 +800,20 @@ namespace BeyondTheBorder
 
         public static void WorldOverlayPostfix(Map map, Material mat, float altitude, int layer)
         {
-            if (map == null || mat == null || map != Find.CurrentMap || !BorderMod.Settings.display) return;
-            RealisticRainBinding rb = Integrations.RealisticRain;
-            if (rb == null) return;
+            if (WeatherExtensions.Count == 0 || map == null || Patch_DrawClippers.InteriorNow(map)) return;
+            if (!WeatherExtensions.TryGetValue(map, out RealisticRainCompat rr)) return;
+            if (map != Find.CurrentMap || !BorderMod.Settings.display || mat == null) return;
             Shader sh = mat.shader;
-            if (sh != rb.rrRainShader && sh != rb.rrSnowfallShader) return;
-            if (!ActiveByMap.TryGetValue(map, out RealisticRainCompat rr)) return;
+            if (sh != rr.b.rrRainShader && sh != rr.b.rrSnowfallShader) return;
             rr.DrawExteriorWeatherPlane(mat, altitude, layer);
         }
 
         private void DrawExteriorWeatherPlane(Material mat, float altitude, int layer)
         {
-            if (Patch_DrawClippers.InteriorNow(map)) return;
-            if (!ResolveVisibleExterior(out int vMinX, out int vMinZ, out int vMaxX, out int vMaxZ, out int bandMinZ))
-                return;
-
-            if (vMinX >= vMaxX || vMinZ >= vMaxZ) return;
-            Mesh ring = fr.banded
-                ? GetOrUpdateWeatherRing(vMinX, vMinZ, vMaxX, vMaxZ, bandMinZ)
-                : GetOrUpdateWeatherRing(-snap.widthX, -snap.widthZ, snap.sizeX + snap.widthX, snap.sizeZ + snap.widthZ, 0);
+            if (!ResolveVisibleExterior(out int x0, out int z0, out int x1, out int z1, out _)) return;
+            if (x0 >= x1 || z0 >= z1) return;
+            if (x0 >= planeMin.x && x1 <= planeMax.x && z0 >= planeMin.z && z1 <= planeMax.z) return;
+            Mesh ring = GetOrUpdateWeatherRing(x0, z0, x1, z1);
             if (ring == null || ring.vertexCount == 0) return;
 
             Graphics.DrawMesh(ring, Matrix4x4.TRS(new Vector3(0f, altitude, 0f), Quaternion.identity, Vector3.one), mat, layer);
@@ -854,26 +856,19 @@ namespace BeyondTheBorder
             return true;
         }
 
-        private Mesh GetOrUpdateWeatherRing(int vx0, int vz0, int vx1, int vz1, int bandMinZ)
+        private Mesh GetOrUpdateWeatherRing(int vx0, int vz0, int vx1, int vz1)
         {
-            int mapW = map.Size.x, mapH = map.Size.z;
-            if (weatherRing != null && vx0 == wrMinX && vz0 == wrMinZ && vx1 == wrMaxX && vz1 == wrMaxZ
-                && 0 == wrBandMinZ && mapH == wrBandMaxZ)
+            if (weatherRing != null && vx0 == wrMinX && vz0 == wrMinZ && vx1 == wrMaxX && vz1 == wrMaxZ)
                 return weatherRing;
 
             wrMinX = vx0; wrMinZ = vz0; wrMaxX = vx1; wrMaxZ = vz1;
-            wrBandMinZ = 0; wrBandMaxZ = mapH;
-
             wVerts.Clear();
             wTris.Clear();
-            if (vx0 < 0) AddQuad(vx0, vz0, Mathf.Min(vx1, 0), vz1);
-            if (vx1 > mapW) AddQuad(Mathf.Max(vx0, mapW), vz0, vx1, vz1);
-            int mx0 = Mathf.Max(vx0, 0), mx1 = Mathf.Min(vx1, mapW);
-            if (mx0 < mx1)
-            {
-                if (vz0 < 0) AddQuad(mx0, vz0, mx1, Mathf.Min(vz1, 0));
-                if (vz1 > mapH) AddQuad(mx0, Mathf.Max(vz0, mapH), mx1, vz1);
-            }
+            AddQuad(vx0, vz0, Mathf.Min(vx1, planeMin.x), vz1);
+            AddQuad(Mathf.Max(vx0, planeMax.x), vz0, vx1, vz1);
+            float x0 = Mathf.Max(vx0, planeMin.x), x1 = Mathf.Min(vx1, planeMax.x);
+            AddQuad(x0, vz0, x1, Mathf.Min(vz1, planeMin.z));
+            AddQuad(x0, Mathf.Max(vz0, planeMax.z), x1, vz1);
 
             if (weatherRing == null) weatherRing = new Mesh { name = "BTB_RR_WeatherRing" };
             else weatherRing.Clear();
@@ -897,8 +892,8 @@ namespace BeyondTheBorder
 
         public void Dispose()
         {
-            if (ActiveByMap.TryGetValue(map, out var cur) && cur == this)
-                ActiveByMap.Remove(map);
+            if (WeatherExtensions.TryGetValue(map, out var cur) && cur == this)
+                WeatherExtensions.Remove(map);
             DestroyParts(ref puddleChunkParts);
             DestroyParts(ref snowChunkParts);
             if (puddleMat != null) { UnityEngine.Object.Destroy(puddleMat); puddleMat = null; }

@@ -794,9 +794,13 @@ namespace BeyondTheBorder
             bool batchThings = broad && level == 0 && !fr.banded;
             int kind = fr.banded && level == 0 && spriteLevel == 0 && warmComplete && !iso3D && !suppressShadows
                 ? ((debugSkip & TryOrderedSprites) != 0 ? 2 : (debugSkip & SkipReceiverBatch) == 0 && shadowsOn ? 1 : 0) : 0;
-            if (kind != orderedKind) { ordered?.Release(); ordered = null; orderedKind = kind; orderedFrames = 0; InvalidateStaticCache(); }
-            if (kind != 0 && ordered == null && ++orderedFrames >= 24) ordered = NewOrdered(kind);
-            ordered?.Step();
+            if (kind == 2 || orderedKind == 2)
+            {
+                if (kind != orderedKind) { ordered?.Release(); ordered = null; orderedKind = kind; orderedFrames = 0; InvalidateStaticCache(); }
+                if (kind == 2 && ordered == null && ++orderedFrames >= 24) ordered = NewOrdered(kind);
+                ordered?.Step();
+            }
+            if (kind == 1 && ordered == null) kind = 0;
             bool useOrdered = kind != 0 && ordered?.Usable == true;
             bool batchedSprites = useOrdered && kind == 2;
             int batchedUpTo = -1;
@@ -1046,7 +1050,7 @@ namespace BeyondTheBorder
                 if (deferSand) draws += DrawDeferredMat(wideSnow, sandMat, baseLayer, vMinX, vMinZ, vMaxX, vMaxZ, m);
                 if (staticCache.Recording)
                 {
-                    if (!rebuiltThisFrame && staticCacheGen == startGen && (useOrdered == (ordered?.Usable == true)))
+                    if (!rebuiltThisFrame && staticCacheGen == startGen && (useOrdered == (kind != 0 && ordered?.Usable == true)))
                         staticCache.CommitRecord(in cacheKey);
                     else
                         staticCache.AbortRecord();
@@ -1603,7 +1607,16 @@ namespace BeyondTheBorder
         {
             PrejitEventPaths();
             if (levelKinds == null && cov.stale) cov.Recompute();
+            if (levelKinds == null && !warmComplete && SampleLeafless()) plantRevision++;
             while (!WarmUpOne()) { }
+            if (fr.banded && levelKinds == null && shadowsOn && ordered == null &&
+                Integrations.IsoRim == null && (debugSkip & (SkipReceiverBatch | TryOrderedSprites)) == 0)
+            {
+                orderedKind = 1;
+                ordered = NewOrdered(1);
+                ordered.Finish();
+                if (!ordered.Usable) ordered = null;
+            }
             compat?.WarmUpWater();
         }
 
@@ -1643,11 +1656,9 @@ namespace BeyondTheBorder
         }
 
 
-        private void CheckSignatures()
+        private bool SampleLeafless()
         {
-            sigStale = false;
-            bool checkPlants = checkedCoverageVersion != cov.version;
-            checkedCoverageVersion = cov.version;
+            bool changed = false;
             for (int t = 0; t < leafless.Length; t++)
             {
                 ThingDef def = snap.thingDefs[t];
@@ -1660,8 +1671,17 @@ namespace BeyondTheBorder
                     if (list[i] is Plant p) { n++; if (p.LeaflessNow) yes++; }
                 }
                 bool bare = n > 0 && yes * 2 > n;
-                if (bare != leafless[t]) { leafless[t] = bare; checkPlants = true; }
+                if (bare != leafless[t]) { leafless[t] = bare; changed = true; }
             }
+            return changed;
+        }
+
+        private void CheckSignatures()
+        {
+            sigStale = false;
+            bool checkPlants = checkedCoverageVersion != cov.version;
+            checkedCoverageVersion = cov.version;
+            if (SampleLeafless()) checkPlants = true;
 
             seamRevision++;
             if (checkPlants) plantRevision++;

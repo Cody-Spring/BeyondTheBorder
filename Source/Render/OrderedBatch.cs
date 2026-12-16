@@ -32,7 +32,7 @@ namespace BeyondTheBorder
             public Material mat;
             public int layer, vertices, sig;
             public bool receiver, sealedGroup;
-            public readonly List<(Data data, Mesh mesh, int block)> items = new();
+            public List<(Data data, Mesh mesh, int block)> items = new();
             public float minX = float.MaxValue, minZ = float.MaxValue, maxX = float.MinValue, maxZ = float.MinValue;
             public Bounds meshBounds;
             public bool hasBounds;
@@ -58,6 +58,11 @@ namespace BeyondTheBorder
             SourceCount = sources.Count;
         }
 
+        public void Finish()
+        {
+            while (!failed && !Usable) Step();
+        }
+
         public void Step()
         {
             if (failed || (groups != null && cursor >= groups.Count)) return;
@@ -68,8 +73,9 @@ namespace BeyondTheBorder
                 while (cursor < groups.Count && budget > 0)
                 {
                     var g = groups[cursor++];
-                    if (g.items.Count == 1 && g.items[0].block < 0) { g.draw = g.items[0].mesh; continue; }
+                    if (g.items.Count == 1 && g.items[0].block < 0) { g.draw = g.items[0].mesh; g.items = null; continue; }
                     g.draw = Merge(g);
+                    g.items = null;
                     g.owned = true;
                     budget -= g.vertices;
                 }
