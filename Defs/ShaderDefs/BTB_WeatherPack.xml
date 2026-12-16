@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ShaderDef>
+    <defName>BTB_WeatherPack</defName>
+    <shaderProgram>
+      <vertexShaderFileName>BTB_WeatherPack.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>BTB_WeatherPack.frag.glsl</fragmentShaderFileName>
+      <transparent>false</transparent>
+      <depthWrite>false</depthWrite>
+      <cullMode>None</cullMode>
+    </shaderProgram>
+  </ShaderDef>
+</Defs>

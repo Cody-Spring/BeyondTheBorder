@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ShaderDef>
+    <defName>BTB_Haze</defName>
+    <shaderProgram>
+      <vertexShaderFileName>MapWorldUV.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>BTB_Haze.frag.glsl</fragmentShaderFileName>
+      <useTexture>false</useTexture>
+      <cullMode>None</cullMode>
+      <transparent>true</transparent>
+      <depthTest>false</depthTest>
+      <depthWrite>false</depthWrite>
+      <renderQueue>3180</renderQueue>
+    </shaderProgram>
+  </ShaderDef>
+
+  <ShaderDef>
+    <defName>BTB_BorderLine</defName>
+    <shaderProgram>
+      <vertexShaderFileName>MapWorldUV.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>BTB_BorderLine.frag.glsl</fragmentShaderFileName>
+      <useTexture>false</useTexture>
+      <cullMode>None</cullMode>
+      <transparent>true</transparent>
+      <depthTest>false</depthTest>
+      <depthWrite>false</depthWrite>
+      <renderQueue>3600</renderQueue>
+    </shaderProgram>
+  </ShaderDef>
+
+  <ShaderDef>
+    <defName>BTB_StencilClear</defName>
+    <shaderProgram>
+      <fragmentShaderFileName>StencilMask.frag.glsl</fragmentShaderFileName>
+      <useTexture>false</useTexture>
+      <cullMode>None</cullMode>
+      <depthTest>false</depthTest>
+      <depthWrite>false</depthWrite>
+      <colorWrite>false</colorWrite>
+      <stencilEnabled>true</stencilEnabled>
+      <stencilCompare>Always</stencilCompare>
+      <stencilPassOp>Replace</stencilPassOp>
+      <stencilRef>0</stencilRef>
+      <stencilWriteMask>17</stencilWriteMask>
+      <renderQueue>3190</renderQueue>
+    </shaderProgram>
+  </ShaderDef>
+
+  <ShaderDef>
+    <defName>BTB_CloudBackdrop</defName>
+    <shaderProgram>
+      <vertexShaderFileName>MapWorldUV.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>BTB_CloudBackdrop.frag.glsl</fragmentShaderFileName>
+      <textureWrapOverrides>
+        <li><key>_MainTex</key><value>Repeat</value></li>
+        <li><key>_HazeTex</key><value>Repeat</value></li>
+      </textureWrapOverrides>
+      <cullMode>None</cullMode>
+      <transparent>true</transparent>
+      <depthTest>false</depthTest>
+      <depthWrite>false</depthWrite>
+      <renderQueue>3181</renderQueue>
+    </shaderProgram>
+  </ShaderDef>
+
+</Defs>

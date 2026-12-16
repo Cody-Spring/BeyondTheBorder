@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <BTB_CloudBackdrop>Clouds beyond the scenery</BTB_CloudBackdrop>
+  <BTB_CloudBackdropTip>Show weather-reactive clouds or haze beyond the generated landscape.</BTB_CloudBackdropTip>
+  <BTB_CloudStyle>Backdrop appearance</BTB_CloudStyle>
+  <BTB_CloudStyleCloud>Cloud</BTB_CloudStyleCloud>
+  <BTB_CloudStyleHaze>Haze</BTB_CloudStyleHaze>
+  <BTB_CloudStyleVapor>Vapor</BTB_CloudStyleVapor>
+  <BTB_CloudDrift>Animated clouds</BTB_CloudDrift>
+  <BTB_CloudDriftTip>Slowly animate the exterior clouds while unpaused. Turn off for a still cloud deck.</BTB_CloudDriftTip>
+  <BTB_HazeDrift>Animated haze</BTB_HazeDrift>
+  <BTB_HazeDriftTip>Slowly animate the exterior haze while unpaused. Off by default for a still misty edge.</BTB_HazeDriftTip>
+  <BTB_VaporDrift>Animated vapor</BTB_VaporDrift>
+  <BTB_VaporDriftTip>Slowly animate the exterior water vapor while unpaused. Off by default for a calm misty horizon.</BTB_VaporDriftTip>
+  <BTB_CloudFadeStart>Cloud/haze fade starts at {0}% of each map's landscape width</BTB_CloudFadeStart>
+  <BTB_CloudFadeStartOff>Cloud/haze fade: Edge only</BTB_CloudFadeStartOff>
+  <BTB_CloudFadeStartTip>How far into the generated landscape the wispy cloud or haze edges encroach before becoming fully opaque at the outer border. Lower values create a longer, more gradual fade. Applies right away; nothing is regenerated.</BTB_CloudFadeStartTip>
+  <BTB_PlayableBorder>Playable map border</BTB_PlayableBorder>
+  <BTB_BorderOff>Off</BTB_BorderOff>
+  <BTB_BorderDashes>Survey dashes</BTB_BorderDashes>
+  <BTB_BorderRim>Shaded rim</BTB_BorderRim>
+  <BTB_HideExitBorder>Hide Just Leave Already's green exit border on player colonies</BTB_HideExitBorder>
+  <BTB_HideExitBorderTip>Hide only the exit grid display on player settlements. Exit cells and pawn movement are unchanged.</BTB_HideExitBorderTip>
+  <BTB_Display>Enable mod</BTB_Display>
+  <BTB_DisplayTip>Shows the landscape beyond the map edge. Turning it off hides existing scenery right away; nothing is regenerated.</BTB_DisplayTip>
+  <BTB_PerformanceOptions>Performance Options</BTB_PerformanceOptions>
+  <BTB_PerformanceOptionsTip>Generation settings (Generate entire distance, Distance generated, Plant density) apply to maps created or old saves loaded for the first time from now on, and to a map whose landscape you regenerate above. Loaded maps keep the landscape they were saved with. Shadows and lava glow apply to existing maps right away.</BTB_PerformanceOptionsTip>
+  <BTB_Width>Distance generated: {0} cells</BTB_Width>
+  <BTB_WidthTip>How many cells of landscape are generated beyond each map edge. Applies to new maps and to Regenerate.</BTB_WidthTip>
+  <BTB_AutoCover>Generate entire distance</BTB_AutoCover>
+  <BTB_AutoCoverTip>Grow the landscape on each axis until it fills the screen at your camera's widest zoom with the view pushed against any edge or corner. It is measured from the window size and the camera's zoom and pan limits (camera mods and As Above, So Below II included) when a landscape is generated; panning or resizing never regenerates anything. Distance generated (shown when this is off) stays the minimum on both axes. Applies to new maps and to Regenerate.</BTB_AutoCoverTip>
+  <BTB_AutoCoverResult>New landscapes: {0} cells east and west, {1} cells north and south (widest zoom {2}, window aspect {3}).</BTB_AutoCoverResult>
+  <BTB_AutoCoverCapped>Your camera can see farther than {0} cells past the edge; the landscape stops there and the distance backdrop covers the rest.</BTB_AutoCoverCapped>
+  <BTB_CoverageShort>This map's landscape ({0} east/west, {1} north/south) is smaller than the view now needs ({2} by {3}). Regenerate it below to cover the whole distance.</BTB_CoverageShort>
+  <BTB_PlantDensity>Plant density: {0}%</BTB_PlantDensity>
+  <BTB_PlantDensityTip>Plant density beyond the edge, relative to the map edge's own. Applies to new maps and to Regenerate.</BTB_PlantDensityTip>
+  <BTB_HazeStart>Distance haze starts at {0}% of each map's landscape width</BTB_HazeStart>
+  <BTB_HazeStartOff>Distance haze: Off</BTB_HazeStartOff>
+  <BTB_HazeStartTip>How far out the landscape starts fading into the distance, as a share of the width each map's landscape was generated with. Off shows the landscape at full clarity up to where it ends. Applied to loaded maps when you close this window; nothing is regenerated.</BTB_HazeStartTip>
+  <BTB_ReshapeExplain>This map's landscape was captured by an earlier version, whose distant mountains and lakes can look like straight bands or rectangles. You can reshape the distant part once. The first 10 cells beyond the edge stay exactly as they are.</BTB_ReshapeExplain>
+  <BTB_ReshapeButton>Reshape the distant landscape of this map</BTB_ReshapeButton>
+  <BTB_ReshapeConfirm>Reshape the landscape more than 10 cells beyond this map's edge? The result is the same every time for this map. It is saved with the colony and can't be undone after saving. Gameplay is not affected.</BTB_ReshapeConfirm>
+  <BTB_ReshapeDone>The distant landscape was reshaped. It is written with the next save.</BTB_ReshapeDone>
+  <BTB_RegenerateExplain>Regenerate this map's whole landscape beyond the edge from the map as it is now, with the Performance Options below: the landscape size (this map's is {0} cells east and west, {1} north and south) and plant density. Useful for testing or to resize the landscape.</BTB_RegenerateExplain>
+  <BTB_RegenerateButton>Regenerate Landscape</BTB_RegenerateButton>
+  <BTB_RegenerateConfirm>Regenerate everything beyond this map's edge from the map's current edge? The landscape changes from {0} to {1} cells east and west and from {2} to {3} cells north and south, with {4}% plant density. The old landscape is replaced and the new one is written with the next save. Gameplay is not affected.</BTB_RegenerateConfirm>
+  <BTB_RegenerateDone>The landscape was regenerated: {0} cells east and west, {1} north and south. It is written with the next save.</BTB_RegenerateDone>
+  <BTB_RegenerateFailed>The landscape could not be regenerated; the current one is kept unchanged. See the log for details.</BTB_RegenerateFailed>
+  <BTB_ReshapeFailed>The distant landscape could not be reshaped; nothing was changed. See the log for details.</BTB_ReshapeFailed>
+  <BTB_ExteriorShadows>Exterior cast shadows</BTB_ExteriorShadows>
+  <BTB_ExteriorShadowsTip>Trees, other plants and stones that cast a shadow on the map, and exposed mountain faces, cast sun shadows outside the map too, following the time of day; shadows from the map also reach over the edge. Adds some rendering work near the border.</BTB_ExteriorShadowsTip>
+  <BTB_WrExteriorSnow>Weather Reimagined snow outside</BTB_WrExteriorSnow>
+  <BTB_WrExteriorSnowTip>Trees, bushes, stone chunks and boulders outside the map collect and lose snow the way Weather Reimagined snows them on the map, following its own snow settings. Costs a little CPU while there is snow (about 0.03 ms per frame on a large winter map). Off: the vanilla snow look outside.</BTB_WrExteriorSnowTip>
+  <BTB_LavaGlow>Exterior lava glow</BTB_LavaGlow>
+  <BTB_LavaGlowTip>Lava outside the map lights its surroundings orange by day and glows at night, like the map's own lava. The light is worked out once when the scenery is first shown (a short pause on maps with much lava) and whenever lights at the map's edge change. Has no effect on maps without lava.</BTB_LavaGlowTip>
+  <BTB_IsoRimTrees>IsoRim exterior trees</BTB_IsoRimTrees>
+  <BTB_IsoRimTreesTip>How trees beyond the map edge are drawn while IsoRim Waylith's 3D view is on. Upright cards are fastest (same vertex cost as 2D); 3D near border draws 3D tree models within 24 cells of the playable edge and upright cards beyond; 3D models everywhere draws 3D models across the entire exterior. Applies right away; nothing is regenerated.</BTB_IsoRimTreesTip>
+  <BTB_IsoRimTreesCards>Upright cards (fastest)</BTB_IsoRimTreesCards>
+  <BTB_IsoRimTreesNear>3D near border, cards beyond (balanced)</BTB_IsoRimTreesNear>
+  <BTB_IsoRimTrees3D>3D models everywhere</BTB_IsoRimTrees3D>
+  <BTB_IsoRimTreesCardsShort>Upright cards</BTB_IsoRimTreesCardsShort>
+  <BTB_IsoRimTreesNearShort>3D near border</BTB_IsoRimTreesNearShort>
+  <BTB_IsoRimTrees3DShort>3D everywhere</BTB_IsoRimTrees3DShort>
+  <BTB_TabGeneral>General</BTB_TabGeneral>
+  <BTB_TabClouds>Clouds</BTB_TabClouds>
+  <BTB_TabPerformance>Performance</BTB_TabPerformance>
+  <BTB_SecDisplay>Display &amp; Borders</BTB_SecDisplay>
+  <BTB_SecDistanceFade>Distance Fade</BTB_SecDistanceFade>
+  <BTB_SecCurrentMap>Current Map</BTB_SecCurrentMap>
+  <BTB_SecCloudBackdrop>Backdrop &amp; Motion</BTB_SecCloudBackdrop>
+  <BTB_SecCloudShape>Shape &amp; Coverage</BTB_SecCloudShape>
+  <BTB_SecCloudTone>Color &amp; Atmosphere</BTB_SecCloudTone>
+  <BTB_SecGeneration>Landscape Generation</BTB_SecGeneration>
+  <BTB_SecGenerationNote>Applies to new maps, old saves loaded for the first time, and Regenerate. Loaded maps keep the landscape they were saved with.</BTB_SecGenerationNote>
+  <BTB_SecRendering>Real-Time Rendering</BTB_SecRendering>
+  <BTB_SecRenderingNote>Applies immediately to loaded maps; nothing is regenerated.</BTB_SecRenderingNote>
+  <BTB_PlayableBorderTip>Optional visual marker along the boundary of the playable map area. Applies immediately.</BTB_PlayableBorderTip>
+  <BTB_DistanceHazeReplaced>Classic distance haze is replaced while Clouds &amp; Haze is enabled.</BTB_DistanceHazeReplaced>
+  <BTB_OpenCloudsTab>Open Clouds tab</BTB_OpenCloudsTab>
+  <BTB_HazeStartLabel>Distance haze</BTB_HazeStartLabel>
+  <BTB_HazeValueOff>Off</BTB_HazeValueOff>
+  <BTB_HazeValuePct>{0}%</BTB_HazeValuePct>
+  <BTB_DistanceHazeNote>Fades the outer landscape into the backdrop color. Applied to loaded maps when you close this window; nothing is regenerated.</BTB_DistanceHazeNote>
+  <BTB_CurrentMapSize>Saved landscape: {0} cells east/west, {1} cells north/south</BTB_CurrentMapSize>
+  <BTB_CurrentMapTarget>Target with current settings: {0} east/west, {1} north/south ({2}% plant density)</BTB_CurrentMapTarget>
+  <BTB_ResetGeneral>Reset general to defaults</BTB_ResetGeneral>
+  <BTB_CloudsOffHint>Enable clouds or atmospheric haze beyond the generated landscape to customize style, animation speed, scale, density, edge wispiness, corner rounding, brightness, contrast, tint, and weather reactivity. All cloud controls apply immediately without regenerating.</BTB_CloudsOffHint>
+  <BTB_CloudStyleTip>Cloud renders a billowing, layered cloud deck; Haze renders a soft, clumped atmospheric mist; Vapor renders silky, semi-transparent water vapor. Each style remembers its own settings independently.</BTB_CloudStyleTip>
+  <BTB_CloudDriftSpeed>Animation speed</BTB_CloudDriftSpeed>
+  <BTB_CloudDriftSpeedTip>How fast the clouds, haze, or vapor animate across the horizon while unpaused. Default is 100%.</BTB_CloudDriftSpeedTip>
+  <BTB_CloudFadeLabel>Fade start</BTB_CloudFadeLabel>
+  <BTB_CloudFadeDefault>Edge ({0}%)</BTB_CloudFadeDefault>
+  <BTB_CloudScale>Pattern scale</BTB_CloudScale>
+  <BTB_CloudScaleTip>Size of cloud formations, mist puffs, or vapor billows. Lower values show finer detail; higher values create broader formations. Default is 135% (Cloud) / 200% (Haze) / 100% (Vapor).</BTB_CloudScaleTip>
+  <BTB_CloudDensity>Density</BTB_CloudDensity>
+  <BTB_CloudDensityTip>Thickness and opacity of the cloud, mist, or vapor bank across the fade zone. The outer border stays opaque to cover the map void. Default is 140% (Cloud) / 175% (Haze) / 100% (Vapor).</BTB_CloudDensityTip>
+  <BTB_CloudWispiness>Edge wispiness</BTB_CloudWispiness>
+  <BTB_CloudWispinessTip>How organic and broken up the inner cloud, mist, or vapor edge looks. 0% gives a smooth border; higher values create deeper wisps and coves. Default is 100% (Cloud) / 110% (Haze) / 100% (Vapor).</BTB_CloudWispinessTip>
+  <BTB_CloudCornerRound>Corner rounding</BTB_CloudCornerRound>
+  <BTB_CloudCornerRoundTip>Shape of the opening framing your map: 0% follows the rectangular border, 66% is the default rounded frame, and 100% creates an oval vignette.</BTB_CloudCornerRoundTip>
+  <BTB_CloudBrightness>Brightness</BTB_CloudBrightness>
+  <BTB_CloudBrightnessTip>Overall lightness of the clouds or haze before sky and time-of-day shading. Default is 100%.</BTB_CloudBrightnessTip>
+  <BTB_CloudContrast>Contrast</BTB_CloudContrast>
+  <BTB_CloudContrastTip>Shading depth between darker cloud undersides and bright tops. Default is 100%.</BTB_CloudContrastTip>
+  <BTB_CloudTint>Color tint</BTB_CloudTint>
+  <BTB_CloudTintTip>Subtle color cast applied to the clouds or haze. Pick a preset or fine-tune red, green, and blue below. Right-click any channel to reset it. Default is Neutral.</BTB_CloudTintTip>
+  <BTB_TintNeutral>Neutral</BTB_TintNeutral>
+  <BTB_TintCool>Cool</BTB_TintCool>
+  <BTB_TintWarm>Warm</BTB_TintWarm>
+  <BTB_TintStorm>Storm</BTB_TintStorm>
+  <BTB_TintTwilight>Twilight</BTB_TintTwilight>
+  <BTB_CloudWeatherReact>Rain darkening</BTB_CloudWeatherReact>
+  <BTB_CloudWeatherReactTip>How strongly rain darkens the clouds or haze. Set to 0% to ignore rain darkening. Default is 100%.</BTB_CloudWeatherReactTip>
+  <BTB_CloudLightning>Thunderstorm lightning</BTB_CloudLightning>
+  <BTB_CloudLightningTip>Brightness of sheet lightning illuminating the clouds or haze during thunderstorms. Set to 0% to disable. Default is 100%.</BTB_CloudLightningTip>
+  <BTB_CloudNightMin>Night brightness</BTB_CloudNightMin>
+  <BTB_CloudNightMinTip>Minimum brightness of the clouds or haze at midnight. Lower values make night clouds darker; higher values keep them visible in the dark. Default is 42%.</BTB_CloudNightMinTip>
+  <BTB_CloudLiveNote>All cloud settings apply immediately. Right-click any slider to reset it.</BTB_CloudLiveNote>
+  <BTB_ResetClouds>Reset clouds to defaults</BTB_ResetClouds>
+  <BTB_ResetCloudStyle>Reset Cloud to defaults</BTB_ResetCloudStyle>
+  <BTB_ResetHazeStyle>Reset Haze to defaults</BTB_ResetHazeStyle>
+  <BTB_ResetVaporStyle>Reset Vapor to defaults</BTB_ResetVaporStyle>
+  <BTB_WidthLabel>Distance generated</BTB_WidthLabel>
+  <BTB_WidthValue>{0} cells</BTB_WidthValue>
+  <BTB_PlantDensityLabel>Plant density</BTB_PlantDensityLabel>
+  <BTB_ResetPerformance>Reset performance to defaults</BTB_ResetPerformance>
+  <BTB_TabBorder>Border</BTB_TabBorder>
+  <BTB_OpenBorderTab>Open Border tab</BTB_OpenBorderTab>
+  <BTB_SecBorderLine>Map Border Line</BTB_SecBorderLine>
+  <BTB_BorderTabNote>An optional line drawn on the real edge of the playable map. Each style keeps its own look. Everything applies right away; nothing is regenerated.</BTB_BorderTabNote>
+  <BTB_BorderSolid>Solid line</BTB_BorderSolid>
+  <BTB_BorderDotted>Dotted</BTB_BorderDotted>
+  <BTB_BorderDouble>Double line</BTB_BorderDouble>
+  <BTB_BorderGlow>Soft glow</BTB_BorderGlow>
+  <BTB_BorderBrackets>Corner brackets</BTB_BorderBrackets>
+  <BTB_SecBorderColor>Color</BTB_SecBorderColor>
+  <BTB_SecBorderShape>Shape</BTB_SecBorderShape>
+  <BTB_LineColor>Line color</BTB_LineColor>
+  <BTB_LineColorTip>Pick a preset or mix your own with the R, G and B sliders. Right-click a slider to reset it.</BTB_LineColorTip>
+  <BTB_LineColSurvey>Survey grey</BTB_LineColSurvey>
+  <BTB_LineColWhite>White</BTB_LineColWhite>
+  <BTB_LineColCharcoal>Charcoal</BTB_LineColCharcoal>
+  <BTB_LineColBlue>Blue</BTB_LineColBlue>
+  <BTB_LineColAmber>Amber</BTB_LineColAmber>
+  <BTB_LineColRed>Red</BTB_LineColRed>
+  <BTB_LineColGreen>Green</BTB_LineColGreen>
+  <BTB_LineOpacity>Opacity</BTB_LineOpacity>
+  <BTB_LineOpacityTip>How solid the line is. 0% hides it.</BTB_LineOpacityTip>
+  <BTB_LineNightDim>Dim at night</BTB_LineNightDim>
+  <BTB_LineNightDimTip>Off keeps the line equally bright day and night. 100% darkens it with the scene's light.</BTB_LineNightDimTip>
+  <BTB_LineOutline>Outline</BTB_LineOutline>
+  <BTB_LineOutlineTip>A contrasting edge around the line so it stays readable on any ground.</BTB_LineOutlineTip>
+  <BTB_LineOutlineColor>Outline color</BTB_LineOutlineColor>
+  <BTB_LineOutlineOpacity>Outline opacity</BTB_LineOutlineOpacity>
+  <BTB_LineOutlineWidth>Outline thickness</BTB_LineOutlineWidth>
+  <BTB_LineOutlineWidthTip>Outline thickness on each side, as a share of the line width.</BTB_LineOutlineWidthTip>
+  <BTB_LinePixelWidth>Constant on-screen width</BTB_LinePixelWidth>
+  <BTB_LinePixelWidthTip>On: the line keeps the same pixel width at every zoom level. Off: the width is in map cells, so the line gets thinner as you zoom out.</BTB_LinePixelWidthTip>
+  <BTB_LineWidth>Line width</BTB_LineWidth>
+  <BTB_LineDotSize>Dot size</BTB_LineDotSize>
+  <BTB_LineWidthTip>Thickness of the line (dot diameter for Dotted).</BTB_LineWidthTip>
+  <BTB_LineDash>Dash length</BTB_LineDash>
+  <BTB_LineGap>Gap length</BTB_LineGap>
+  <BTB_LineDotSpacing>Dot spacing</BTB_LineDotSpacing>
+  <BTB_LineSnap>Fit pattern to corners</BTB_LineSnap>
+  <BTB_LineSnapTip>Stretches the pattern slightly so every side starts and ends on a mark and the corners look tidy.</BTB_LineSnapTip>
+  <BTB_LineDoubleSpacing>Line spacing</BTB_LineDoubleSpacing>
+  <BTB_LineDoubleSpacingTip>Distance between the centres of the two lines, in multiples of the line width.</BTB_LineDoubleSpacingTip>
+  <BTB_RimDepth>Rim depth</BTB_RimDepth>
+  <BTB_RimSide>Shade side</BTB_RimSide>
+  <BTB_RimSideTip>Shade outside the playable map, inside it along the edge, or both.</BTB_RimSideTip>
+  <BTB_RimOutside>Outside</BTB_RimOutside>
+  <BTB_RimInside>Inside</BTB_RimInside>
+  <BTB_RimBoth>Both</BTB_RimBoth>
+  <BTB_RimFalloff>Falloff</BTB_RimFalloff>
+  <BTB_RimLinear>Linear</BTB_RimLinear>
+  <BTB_RimSmooth>Smooth</BTB_RimSmooth>
+  <BTB_RimHard>Hard edge</BTB_RimHard>
+  <BTB_GlowRadius>Glow radius</BTB_GlowRadius>
+  <BTB_GlowRadiusTip>How far the glow spreads from the line, in multiples of the line width.</BTB_GlowRadiusTip>
+  <BTB_GlowIntensity>Glow strength</BTB_GlowIntensity>
+  <BTB_BracketArm>Bracket length</BTB_BracketArm>
+  <BTB_LineOffset>Position</BTB_LineOffset>
+  <BTB_LineOffsetTip>Moves the line off the exact edge: outward into the scenery or inward over the map.</BTB_LineOffsetTip>
+  <BTB_LineOffsetEdge>On the edge</BTB_LineOffsetEdge>
+  <BTB_LineOffsetOut>{0} cells out</BTB_LineOffsetOut>
+  <BTB_LineOffsetIn>{0} cells in</BTB_LineOffsetIn>
+  <BTB_LineHideZoom>Hide when zoomed in</BTB_LineHideZoom>
+  <BTB_LineHideZoomTip>Fades the line out when the camera is zoomed in closer than this level. Higher values hide it sooner.</BTB_LineHideZoomTip>
+  <BTB_LineHideZoomNever>Never</BTB_LineHideZoomNever>
+  <BTB_ValueCells>{0} cells</BTB_ValueCells>
+  <BTB_ValuePx>{0} px</BTB_ValuePx>
+  <BTB_ValueTimesWidth>{0}× width</BTB_ValueTimesWidth>
+  <BTB_BorderLiveNote>Changes apply right away. Right-click any slider to reset it.</BTB_BorderLiveNote>
+  <BTB_ShowBorderToggle>Show border toggle button (bottom right)</BTB_ShowBorderToggle>
+  <BTB_ShowBorderToggleTip>Adds a button beside the bottom-right play settings that shows or hides the border line. When off, the button and its game hook are removed entirely and the border line is always shown.</BTB_ShowBorderToggleTip>
+  <BTB_BorderToggleTip>Show or hide the map border line. The style and its settings are kept; choose them in Mod settings > Beyond the Border > Border.</BTB_BorderToggleTip>
+  <BTB_ResetBorderStyle>Reset this style</BTB_ResetBorderStyle>
+</LanguageData>

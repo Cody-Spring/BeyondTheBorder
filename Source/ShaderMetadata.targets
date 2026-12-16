@@ -1,0 +1,51 @@
+<Project>
+  <UsingTask TaskName="CheckWaylithMetadata" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <DirectoryPath ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.Text.RegularExpressions" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        void Check(string shader, string fields, string annotation)
+        {
+            string path = Path.Combine(DirectoryPath, "BTB_" + shader + ".glsl");
+            if (!File.Exists(path))
+            {
+                Log.LogError("[Beyond the Border] Missing shader: " + path);
+                return;
+            }
+            string source = File.ReadAllText(path);
+            foreach (string field in fields.Split(' '))
+            {
+                string prefix = shader.EndsWith(".vert")
+                    ? @"layout\s*\([^)\r\n]+\)\s+in\s+\w+"
+                    : @"(?:float|vec4)";
+                string pattern = @"(?m)^[ \t]*" + prefix + @"\s+" + field + @"\s*;[ \t]*//[ \t]*" + annotation;
+                if (!Regex.IsMatch(source, pattern))
+                    Log.LogError("[Beyond the Border] {0}: missing or invalid Waylith metadata on {1}, expected {2}", path, field, annotation);
+            }
+        }
+
+        foreach (string shader in new[] { "Coverage", "DepthCoverage", "Surface", "WaterCoverage" })
+            Check(shader + ".vert", "point", @"@vertex Position required\b");
+        Check("WeatherPack.vert", "position", @"@vertex Position required\b");
+        Check("RRivAbs.vert", "domainPosition", @"@vertex Position required\b");
+        Check("RRivAbs.vert", "padding", @"@vertex TexCoord0 required\b");
+        const string value = @"@default[ \t]*=[ \t]*\S+";
+        Check("RRivAbs.vert", "tint", "@vertex Color optional " + value);
+        Check("BorderLine.frag", "_Rect _Line _Outline _Shape _Pattern _Extra", value);
+        Check("CloudBackdrop.frag", "_Bounds _Weather _CloudShape _CloudTone _CloudTint _ShiftZ _Glow _FlashSeed _FadeStart _Mode", value);
+        Check("CloudBackdrop.frag", "_Sky", "@color " + value);
+        Check("Haze.frag", "_Color", "@color " + value);
+      ]]></Code>
+    </Task>
+  </UsingTask>
+
+  <Target Name="ValidateShaderMetadata" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ShaderDirectory Condition="'$(ShaderDirectory)' == ''">$(MSBuildThisFileDirectory)../Shaders</ShaderDirectory>
+    </PropertyGroup>
+    <CheckWaylithMetadata DirectoryPath="$(ShaderDirectory)" />
+  </Target>
+</Project>

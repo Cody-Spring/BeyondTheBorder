@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ShaderDef>
+    <defName>BTB_ShadowReceiver</defName>
+    <shaderProgram>
+      <fragmentShaderFileName>Cutout.frag.glsl</fragmentShaderFileName>
+      <depthTest>true</depthTest>
+      <depthWrite>false</depthWrite>
+      <colorWrite>false</colorWrite>
+      <stencilEnabled>true</stencilEnabled>
+      <stencilCompare>Always</stencilCompare>
+      <stencilPassOp>Replace</stencilPassOp>
+      <stencilRef>4</stencilRef>
+      <stencilWriteMask>4</stencilWriteMask>
+      <renderQueue>3166</renderQueue>
+    </shaderProgram>
+  </ShaderDef>
+
+  <ShaderDef>
+    <defName>BTB_ShadowReceiverPlant</defName>
+    <shaderProgram>
+      <vertexShaderFileName>PlantWindSway.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>CutoutPlant.frag.glsl</fragmentShaderFileName>
+      <depthTest>true</depthTest>
+      <depthWrite>false</depthWrite>
+      <colorWrite>false</colorWrite>
+      <stencilEnabled>true</stencilEnabled>
+      <stencilCompare>Always</stencilCompare>
+      <stencilPassOp>Replace</stencilPassOp>
+      <stencilRef>4</stencilRef>
+      <stencilWriteMask>4</stencilWriteMask>
+      <renderQueue>3166</renderQueue>
+    </shaderProgram>
+  </ShaderDef>
+
+  <ShaderDef>
+    <defName>BTB_ShadowReceiverComplex</defName>
+    <shaderProgram>
+      <fragmentShaderFileName>CutoutComplex.frag.glsl</fragmentShaderFileName>
+      <depthTest>true</depthTest>
+      <depthWrite>false</depthWrite>
+      <colorWrite>false</colorWrite>
+      <stencilEnabled>true</stencilEnabled>
+      <stencilCompare>Always</stencilCompare>
+      <stencilPassOp>Replace</stencilPassOp>
+      <stencilRef>4</stencilRef>
+      <stencilWriteMask>4</stencilWriteMask>
+      <renderQueue>3166</renderQueue>
+    </shaderProgram>
+  </ShaderDef>
+
+  <ShaderDef>
+    <defName>BTB_ShadowReceiverOverlay</defName>
+    <shaderProgram>
+      <fragmentShaderFileName>CutoutWithOverlay.frag.glsl</fragmentShaderFileName>
+      <depthTest>true</depthTest>
+      <depthWrite>false</depthWrite>
+      <colorWrite>false</colorWrite>
+      <stencilEnabled>true</stencilEnabled>
+      <stencilCompare>Always</stencilCompare>
+      <stencilPassOp>Replace</stencilPassOp>
+      <stencilRef>4</stencilRef>
+      <stencilWriteMask>4</stencilWriteMask>
+      <renderQueue>3166</renderQueue>
+    </shaderProgram>
+  </ShaderDef>
+</Defs>
