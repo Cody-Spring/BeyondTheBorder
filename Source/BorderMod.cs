@@ -295,6 +295,7 @@ namespace BeyondTheBorder
 
         public BorderMod(ModContentPack content) : base(content)
         {
+            Waylith.Rendering.ShaderSourceLoader.RegisterShaderSourceDirectory(System.IO.Path.Combine(content.RootDir, "Shaders"));
             Settings = GetSettings<BorderSettings>();
             var harmony = new Harmony(HarmonyId);
             harmony.PatchAll(typeof(BorderMod).Assembly);

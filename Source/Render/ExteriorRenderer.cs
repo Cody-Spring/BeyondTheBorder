@@ -1154,6 +1154,9 @@ namespace BeyondTheBorder
                 Phase(5, draws);
                 draws += compat.DrawGlobal(view, localGlobal, global, level, vMinX, vMinZ, vMaxX, vMaxZ);
             }
+            if (Integrations.IrisBloom != null && !iso3D && !IsLevel && (level == 0 || fr.levelLayout != null) &&
+                (debugSkip & SkipLight) == 0 && ReachesRing(view, 0, 0))
+                draws += Integrations.IrisBloom.Draw(map, snap, view, local, fr.banded ? baseLayer : GravshipExcludeLayer);
             Phase(6, draws);
             if (drawGlobal)
             {
@@ -4875,6 +4878,7 @@ namespace BeyondTheBorder
 
         public void Dispose()
         {
+            Integrations.IrisBloom?.Release(map, snap);
             ReleaseGround();
             DropPrinters();
             InvalidateWide(release: true);

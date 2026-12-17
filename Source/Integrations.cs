@@ -30,6 +30,7 @@ namespace BeyondTheBorder
         public static readonly IsoRimBinding IsoRim;
         public static readonly CelestialLightingBinding CelestialLighting;
         public static readonly RaycastLightingBinding RaycastLighting;
+        internal static readonly RimIrisBloom IrisBloom;
         public static readonly ProgressRendererBinding ProgressRenderer;
 
         static Integrations()
@@ -52,6 +53,7 @@ namespace BeyondTheBorder
             IsoRim = Try("IsoRim Waylith", "Peren.IsoRim17", IsoRimBinding.Create);
             CelestialLighting = Try("Celestial Lighting", "joof.celestiallighting", CelestialLightingBinding.Create);
             RaycastLighting = Try("Raycast Lighting", "Lexif.RaycastLighting", RaycastLightingBinding.Create);
+            IrisBloom = Try("RimIris ground bloom", "RimIris.RimIris.Beta", RimIrisBloom.Create);
             ProgressRenderer = Try("Progress Renderer", "neptimus7.progressrenderer", ProgressRendererBinding.Create);
         }
 
