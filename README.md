@@ -40,6 +40,7 @@ When you zoom out, what's needed runs. When you zoom in, it all stops.
 * [Realistic Rain](https://steamcommunity.com/sharedfiles/filedetails/?id=3835737267)
 * [Realistic Water](https://steamcommunity.com/sharedfiles/filedetails/?id=3836456822)
 * [ReGrowth 2](https://steamcommunity.com/sharedfiles/filedetails/?id=2260097569)
+* [RimIris Beta](https://steamcommunity.com/sharedfiles/filedetails/?id=3796735623)
 * [RimWorld: Living Waters](https://steamcommunity.com/sharedfiles/filedetails/?id=3834245888)
 * [RimWorld: Waves](https://steamcommunity.com/sharedfiles/filedetails/?id=3831078430)
 * [Scattered Stones](https://steamcommunity.com/sharedfiles/filedetails/?id=3528503211)
